@@ -22,37 +22,15 @@ function HomeJurnal() {
   const [activeCard, setActiveCard] = useState(1);
   const [currentDatabaseIndex, setCurrentDatabaseIndex] = useState(0);
 
-  // Xalqaro bazalar ro'yxati
-  const internationalDatabases = [
-    {
-      name: "Google Scholar",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg",
-      bgColor: "from-blue-50 to-blue-100"
-    },
-    {
-      name: "Crossref",
-      logo: "https://www.crossref.org/images/logos/crossref-logo-landscape-200.svg",
-      bgColor: "from-green-50 to-green-100"
-    },
-    {
-      name: "DOAJ",
-      logo: "https://doaj.org/static/doaj/images/doaj_logo.png",
-      bgColor: "from-orange-50 to-orange-100"
-    },
-    {
-      name: "ResearchGate",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/5/5e/ResearchGate_icon_SVG.svg",
-      bgColor: "from-cyan-50 to-cyan-100"
-    },
-    {
-      name: "Academia.edu",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/a/a0/Academia.edu_logo.svg",
-      bgColor: "from-purple-50 to-purple-100"
-    }
-  ];
+  // Xalqaro bazalar ro'yxati: faqat jurnal haqiqatan indekslangan bazalar qo'shiladi.
+  // Ro'yxat bo'sh bo'lsa, bosh sahifadagi blok ko'rsatilmaydi.
+  // Element shakli: { name, logo, bgColor: "from-blue-50 to-blue-100" }
+  const internationalDatabases = [];
 
   // Avtomatik aylanish
   useEffect(() => {
+    if (internationalDatabases.length < 2) return undefined;
+
     const interval = setInterval(() => {
       setCurrentDatabaseIndex((prev) => 
         prev === internationalDatabases.length - 1 ? 0 : prev + 1
@@ -819,6 +797,7 @@ function HomeJurnal() {
             </a>
 
             {/* Xalqaro bazalarda indekslanishi */}
+            {internationalDatabases.length > 0 && (
             <div className="bg-white rounded-2xl shadow-lg p-6 border-2 border-indigo-200">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 bg-indigo-500 rounded-xl flex items-center justify-center">
@@ -884,6 +863,7 @@ function HomeJurnal() {
                 </div>
               </div>
             </div>
+            )}
 
             {/* Guvohnoma */}
             <Link to="/Jurnal_Guvohnoma.pdf" target="_blank" rel="noopener noreferrer" className="block bg-white rounded-2xl shadow-lg p-6 border-2 border-green-100 hover:border-green-300 transition-all duration-300 cursor-pointer hover:shadow-xl">
