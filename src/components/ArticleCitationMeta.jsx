@@ -1,5 +1,5 @@
 import React from "react";
-import { SITE_NAME, SITE_URL } from "./SEO";
+import { SITE_URL } from "./SEO";
 
 /**
  * Google Scholar (Highwire Press) citation_* teglari va schema.org ScholarlyArticle.
@@ -9,9 +9,10 @@ import { SITE_NAME, SITE_URL } from "./SEO";
  *   <SEO ...>{articleCitationTags({ ... })}</SEO>
  */
 
-// Jurnalning rasmiy nomi va ISSN (Scholar shu nom bo'yicha guruhlaydi)
-const JOURNAL_TITLE = import.meta.env.VITE_JOURNAL_TITLE || SITE_NAME;
-const JOURNAL_ISSN = import.meta.env.VITE_JOURNAL_ISSN || "";
+// Jurnalning rasmiy nomi (OAV guvohnomasi № 1591) va ISSN. Scholar shu nom bo'yicha
+// guruhlaydi, shuning uchun qiymatlar build muhitidagi .env'ga bog'liq bo'lmasligi kerak.
+const JOURNAL_TITLE = import.meta.env.VITE_JOURNAL_TITLE || "O‘zbekistonda professional ta'lim";
+const JOURNAL_ISSN = import.meta.env.VITE_JOURNAL_ISSN || "2181-3841";
 const PUBLISHER = "Kasbiy ta'limni rivojlantirish instituti";
 
 /** "2026-05-12T..." -> "2026/05/12" (Scholar formati) */
