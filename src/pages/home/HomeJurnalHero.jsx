@@ -21,6 +21,8 @@ import {
   FaTimes,
 } from "react-icons/fa";
 import useGetFetch from "../../hooks/useGetFetch";
+import { Snowfall } from "../../components/NewYearDecor";
+import { isNewYearSeason } from "../../utils/newYearSeason";
 
 const UZ_MONTHS = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
 
@@ -146,6 +148,7 @@ function HomeJurnalHero() {
               background: theme === "light" ? "rgba(0,0,0,0.7)" : "rgba(0,0,0,0.7)",
             }}
           ></div>
+          {isNewYearSeason() && <Snowfall />}
           <div className="flex flex-col w-full justify-center pt-6 sm:pt-8 lg:pt-12">
             <div className="w-full flex flex-col items-center z-20">
               <div className="w-full sm:w-4/5 max-w-6xl px-2">

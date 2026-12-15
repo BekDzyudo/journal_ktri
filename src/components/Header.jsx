@@ -6,6 +6,8 @@ import { useGlobalContext } from "../hooks/useGlobalContext";
 import { useHero } from "../context/HeroContext";
 import { FiLogIn } from "react-icons/fi";
 import { AuthContext } from "../context/AuthContext";
+import { SantaHat } from "./NewYearDecor";
+import { isNewYearSeason } from "../utils/newYearSeason";
 function Header() {
   const { onHero } = useHero();
   const { pathname } = useLocation();
@@ -66,11 +68,10 @@ function Header() {
       <div className="navbar gap-2 px-3.5 sm:px-5 mx-auto w-full xl:w-full 2xl:w-11/12 items-center">
         <div className="navbar-start">
           <Link to="/" className="flex gap-2 sm:gap-3 items-center">
-           <img
-                src={logoSrc}
-                alt="logo"
-                className="w-12 xl:w-20 sm:w-16"
-              />
+            <span className="relative shrink-0 w-12 sm:w-16 xl:w-20">
+              <img src={logoSrc} alt="logo" className="w-full" />
+              {pathname === "/" && isNewYearSeason() && <SantaHat />}
+            </span>
 
             <h4
               className={`font-semibold xl:text-[16px] lg:text-[14px] sm:text-[12px] text-[10px] ${textColor}`}

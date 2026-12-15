@@ -112,3 +112,34 @@
     animation: modalScaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
+
+/* Yangi yil: qor yog'ishi (NewYearDecor.jsx) */
+@keyframes snowFall {
+  from {
+    transform: translate3d(0, -5%, 0);
+  }
+  to {
+    transform: translate3d(var(--snow-drift, 0), 100%, 0);
+  }
+}
+
+/* Balandligi ota elementga teng ustun: 100% siljish hero balandligiga mos keladi */
+.snow-fall {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  animation: snowFall 12s linear infinite;
+}
+
+.snow-flake {
+  display: block;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-fall {
+    display: none;
+  }
+}
