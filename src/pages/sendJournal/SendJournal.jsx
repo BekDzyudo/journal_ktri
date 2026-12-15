@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FaPaperPlane, FaUser, FaFileUpload, FaCheckCircle, FaBook, FaTimes, FaFilePdf, FaGraduationCap, FaLightbulb, FaFileAlt, FaBell } from 'react-icons/fa'
 import { toast } from 'react-toastify'
@@ -7,6 +7,8 @@ import { getAccessToken, getUserData } from '../../utils/authStorage'
 import { parseApiError } from '../../utils/apiError'
 import useRuknlar from '../../hooks/useRuknlar'
 import useGetFetch from '../../hooks/useGetFetch'
+import { AuthContext } from '../../context/AuthContext'
+import { fetchWithAuth } from '../../utils/authenticatedFetch'
 
 const INITIAL_FORM_DATA = {
   category: '',
@@ -52,6 +54,7 @@ const textareaClass = (hasError, extra = '') =>
 
 function SendJournal() {
   const navigate = useNavigate()
+  const { refresh: refreshAccessToken } = useContext(AuthContext)
   const { ruknlar, isPending: ruknlarLoading, error: ruknlarError } = useRuknlar()
   const [formData, setFormData] = useState(INITIAL_FORM_DATA)
 
@@ -242,13 +245,19 @@ function SendJournal() {
       }))
       apiForm.append('mualliflar', JSON.stringify(mualliflar))
 
-      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/maqola-yuborish/`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-        body: apiForm,
-      })
+      // Access token muddati tugagan bo'lsa (401) — refresh qilib qayta yuboriladi
+      const response = await fetchWithAuth(
+        `${import.meta.env.VITE_BASE_URL}/maqola-yuborish/`,
+        { method: 'POST', body: apiForm },
+        getAccessToken,
+        refreshAccessToken
+      )
+
+      if (response.status === 401) {
+        toast.error('Sessiya muddati tugadi. Iltimos, qaytadan tizimga kiring.', { position: 'top-center' })
+        navigate('/login', { state: { from: '/send-article' } })
+        return
+      }
 
       let data = null
       try {
