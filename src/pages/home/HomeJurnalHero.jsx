@@ -19,10 +19,31 @@ import {
   FaPlay,
   FaVideo,
   FaTimes,
+  FaCreditCard,
 } from "react-icons/fa";
 import useGetFetch from "../../hooks/useGetFetch";
 import { Snowfall } from "../../components/NewYearDecor";
 import { isNewYearSeason } from "../../utils/newYearSeason";
+
+// Yo'riqnoma modalida ko'rsatiladigan videolar
+const GUIDE_VIDEOS = [
+  {
+    id: "submit",
+    tab: "Maqola yuborish",
+    title: "Maqola yuborish yo'riqnomasi",
+    desc: "Platforma orqali maqola yuborish bo'yicha video qo'llanma",
+    src: "/Maqola_yuborish_yoriqnoma_v1.mp4",
+    icon: FaFileAlt,
+  },
+  {
+    id: "payment",
+    tab: "Click orqali to'lov",
+    title: "Click orqali hisob raqamga to'lov",
+    desc: "Click ilovasi orqali hisob raqamga to'lov qilish bo'yicha video qo'llanma",
+    src: "/Click_hisob_raqamga_tolov.mp4",
+    icon: FaCreditCard,
+  },
+];
 
 const UZ_MONTHS = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
 
@@ -105,6 +126,8 @@ function HomeJurnalHero() {
 
       // Yo'riqnoma video modali
       const [videoOpen, setVideoOpen] = useState(false);
+      const [activeVideoId, setActiveVideoId] = useState(GUIDE_VIDEOS[0].id);
+      const activeVideo = GUIDE_VIDEOS.find((v) => v.id === activeVideoId) || GUIDE_VIDEOS[0];
       useEffect(() => {
         if (!videoOpen) return;
         const onKey = (e) => e.key === "Escape" && setVideoOpen(false);
@@ -356,13 +379,16 @@ function HomeJurnalHero() {
           {createPortal(
             <button
               type="button"
-              onClick={() => setVideoOpen(true)}
+              onClick={() => {
+                setActiveVideoId(GUIDE_VIDEOS[0].id);
+                setVideoOpen(true);
+              }}
               className="fixed left-0 top-1/2 z-40 flex flex-col items-center gap-2 sm:gap-2.5 rounded-r-xl bg-info hover:brightness-110 text-white font-semibold text-sm sm:text-base pl-1.5 hover:pl-3 pr-1.5 sm:pr-2 py-2 sm:py-3 shadow-xl shadow-black/30 border border-l-0 border-white/20 transition-all duration-300 cursor-pointer"
               style={{
                 opacity: showDesc ? 1 : 0,
                 transform: showDesc ? "translateY(-50%)" : "translate(-100%, -50%)",
               }}
-              aria-label="Maqola yuborish yo'riqnomasi videosi"
+              aria-label="Video yo'riqnomalar"
             >
               <span className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20">
                 <span className="absolute inset-0 rounded-full bg-white/30 animate-ping" />
@@ -386,7 +412,7 @@ function HomeJurnalHero() {
                 onClick={() => setVideoOpen(false)}
                 role="dialog"
                 aria-modal="true"
-                aria-label="Maqola yuborish yo'riqnomasi"
+                aria-label="Video yo'riqnomalar"
               >
                 <div
                   className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-slate-900 border border-white/10 shadow-2xl shadow-black/50"
@@ -399,10 +425,10 @@ function HomeJurnalHero() {
                     </span>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-white font-semibold text-sm sm:text-base leading-tight truncate">
-                        Maqola yuborish yo'riqnomasi
+                        {activeVideo.title}
                       </h3>
                       <p className="text-slate-400 text-xs sm:text-sm leading-tight mt-0.5 truncate">
-                        Platforma orqali maqola yuborish bo'yicha video qo'llanma
+                        {activeVideo.desc}
                       </p>
                     </div>
                     <button
@@ -414,8 +440,36 @@ function HomeJurnalHero() {
                       <FaTimes className="text-lg" />
                     </button>
                   </div>
+                  <div
+                    className="flex gap-2 px-3 sm:px-5 py-2.5 border-b border-white/10 bg-slate-900/80 overflow-x-auto"
+                    role="tablist"
+                    aria-label="Videoni tanlang"
+                  >
+                    {GUIDE_VIDEOS.map((v) => {
+                      const Icon = v.icon;
+                      const active = v.id === activeVideo.id;
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setActiveVideoId(v.id)}
+                          className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
+                            active
+                              ? "bg-info text-white border-info shadow-md shadow-info/20"
+                              : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white"
+                          }`}
+                        >
+                          <Icon className="text-sm" />
+                          {v.tab}
+                        </button>
+                      );
+                    })}
+                  </div>
                   <video
-                    src="/Maqola_yuborish_yoriqnoma_v1.mp4"
+                    key={activeVideo.id}
+                    src={activeVideo.src}
                     controls
                     autoPlay
                     playsInline
