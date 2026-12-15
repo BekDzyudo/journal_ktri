@@ -289,6 +289,25 @@ function ArticleDetail() {
     finalId ? `${import.meta.env.VITE_BASE_URL}/maqolalar/${finalId}/` : null
   );
 
+  /* Maqolaga tashrif shu maqola chiqqan jurnal sonining ko'rishlariga ham qo'shiladi.
+     Backend hisoblagichni faqat /jurnal-sonlari/{id}/ so'ralganda oshiradi. */
+  const countedArticleRef = useRef(null);
+  const loadedArticleId = article?.id;
+  const issueId = article?.jurnal_soni?.id;
+  useEffect(() => {
+    if (!loadedArticleId || !issueId) return;
+    // StrictMode yoki qayta render bitta tashrifni ikki marta sanamasin
+    if (countedArticleRef.current === loadedArticleId) return;
+    countedArticleRef.current = loadedArticleId;
+    fetch(`${import.meta.env.VITE_BASE_URL}/jurnal-sonlari/${issueId}/`, {
+      method: "HEAD",
+      cache: "no-store",
+      keepalive: true,
+    }).catch(() => {
+      /* hisoblagich xatosi sahifaga ta'sir qilmasin */
+    });
+  }, [loadedArticleId, issueId]);
+
   /* Sertifikat blob yuklash — setState effekt ichida */
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
