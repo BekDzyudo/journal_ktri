@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   FaNewspaper, FaSearch, FaSync, FaChevronLeft, FaChevronRight,
   FaCalendarAlt, FaUser, FaTag, FaFileAlt,
-  FaArrowLeft, FaSave, FaTrash, FaTimes,
+  FaArrowLeft, FaSave, FaTrash, FaTimes, FaCopy, FaLink,
 } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { fetchWithAuth } from "../../../utils/authenticatedFetch.js";
@@ -120,6 +120,14 @@ function MaqolaEditPanel({ articleId, onBack, onDone, refreshAccessToken }) {
   const [nashrSanasi, setNashrSanasi] = useState("");
   const [jurnalSoniId, setJurnalSoniId] = useState("");
   const [jurnalSonlar, setJurnalSonlar] = useState([]);
+  const [orderInIssue, setOrderInIssue] = useState("");
+  const [doi, setDoi] = useState("");
+  const [doiUrl, setDoiUrl] = useState("");
+  const [doiLocked, setDoiLocked] = useState(false);
+  const [crossrefStatus, setCrossrefStatus] = useState("");
+  const [crossrefLastResponse, setCrossrefLastResponse] = useState("");
+  const [legacyZenodoDoi, setLegacyZenodoDoi] = useState("");
+  const [crossrefSending, setCrossrefSending] = useState(false);
   const [authors, setAuthors] = useState([{ ...INITIAL_AUTHOR }]);
   const [file, setFile] = useState(null);
   const [existingFileUrl, setExistingFileUrl] = useState(null);
@@ -185,6 +193,13 @@ function MaqolaEditPanel({ articleId, onBack, onDone, refreshAccessToken }) {
         setRadSababi(json.rad_sababi ?? "");
         setNashrSanasi(toDateInputValue(json.nashr_sanasi ?? ""));
         setJurnalSoniId(json.jurnal_soni_id != null ? String(json.jurnal_soni_id) : "");
+        setOrderInIssue(json.order_in_issue != null ? String(json.order_in_issue) : "");
+        setDoi(json.doi || "");
+        setDoiUrl(json.doi_url || "");
+        setDoiLocked(!!json.doi_locked);
+        setCrossrefStatus(json.crossref_status || "");
+        setCrossrefLastResponse(json.crossref_last_response || "");
+        setLegacyZenodoDoi(json.legacy_zenodo_doi || "");
         setSertifikatUrl(json.sertifikat_url || null);
         setAuthors(mualliflarToAuthors(json.mualliflar));
         setFile(null);
@@ -289,6 +304,7 @@ function MaqolaEditPanel({ articleId, onBack, onDone, refreshAccessToken }) {
       fd.append("rad_sababi", radSababi.trim());
       fd.append("nashr_sanasi", nashrSanasi || "");
       fd.append("jurnal_soni", jurnalSoniId || "");
+      fd.append("order_in_issue", orderInIssue || "");
       fd.append("mualliflar", JSON.stringify(mualliflarData));
       if (file) fd.append("fayl", file, file.name);
       if (chekFile) fd.append("chek", chekFile, chekFile.name);
@@ -310,13 +326,52 @@ function MaqolaEditPanel({ articleId, onBack, onDone, refreshAccessToken }) {
       if (!res.ok) throw new Error(parseApiError(json, `${res.status}`));
 
       setSertifikatUrl(json?.sertifikat_url || null);
+      setDoi(json?.doi || "");
+      setDoiUrl(json?.doi_url || "");
+      setDoiLocked(!!json?.doi_locked);
+      setCrossrefStatus(json?.crossref_status || "");
+      setCrossrefLastResponse(json?.crossref_last_response || "");
       setChekFile(null);
+      if (json?._doi_warning) toast.warning(json._doi_warning);
       toast.success("Saqlandi!");
       onDone();
     } catch (err) {
       toast.error(err.message || "Saqlashda xatolik");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleCrossrefYuborish = async () => {
+    setCrossrefSending(true);
+    try {
+      const base = (import.meta.env.VITE_BASE_URL || "").replace(/\/$/, "");
+      const res = await fetchWithAuth(
+        `${base}/admin/maqolalar/${articleId}/crossref-yuborish/`,
+        { method: "POST" },
+        getAccessToken,
+        refreshAccessToken
+      );
+      const text = await res.text();
+      let json = null;
+      try {
+        json = text ? JSON.parse(text) : null;
+      } catch {
+        json = null;
+      }
+      if (!json) throw new Error(`${res.status}`);
+      setCrossrefStatus(json.crossref_status || "");
+      setCrossrefLastResponse(json.crossref_last_response || "");
+      const result = json._crossref_result;
+      if (result?.ok) {
+        toast.success("Crossrefga yuborildi (navbatga qabul qilindi).");
+      } else {
+        toast.error(result?.message || parseApiError(json, `${res.status}`));
+      }
+    } catch (err) {
+      toast.error(err.message || "Crossrefga yuborishda xatolik");
+    } finally {
+      setCrossrefSending(false);
     }
   };
 
@@ -502,6 +557,93 @@ function MaqolaEditPanel({ articleId, onBack, onDone, refreshAccessToken }) {
                   ))}
                 </select>
               </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-black uppercase tracking-wider text-slate-500">
+                  Sondagi tartib raqami
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  max="99"
+                  value={orderInIssue}
+                  disabled={doiLocked}
+                  onChange={(e) => setOrderInIssue(e.target.value)}
+                  placeholder="Masalan: 7"
+                  className={`${inputCls} ${doiLocked ? "opacity-60" : ""}`}
+                />
+                <p className="mt-1 text-[11px] text-slate-400">
+                  Jurnal soni va shu raqam to'ldirilsa, DOI avtomatik yaratiladi.
+                </p>
+              </div>
+
+              {doi && (
+                <div className="sm:col-span-2">
+                  <label className="mb-1.5 block text-xs font-black uppercase tracking-wider text-slate-500">
+                    DOI {doiLocked && <span className="text-emerald-600">(qulflangan)</span>}
+                  </label>
+                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5">
+                    <FaLink className="shrink-0 text-emerald-600" />
+                    <code className="text-sm font-semibold text-emerald-800">{doiUrl || doi}</code>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(doiUrl || doi);
+                        toast.success("Nusxalandi!");
+                      }}
+                      className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-100"
+                    >
+                      <FaCopy className="text-[10px]" /> Nusxa olish
+                    </button>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    Shu havolani PDF faylning birinchi sahifasiga qo'yib, so'ng faylni yuklang.
+                  </p>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      disabled={crossrefSending}
+                      onClick={handleCrossrefYuborish}
+                      className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-bold text-sky-700 shadow-sm hover:bg-sky-100 disabled:opacity-60"
+                    >
+                      {crossrefSending
+                        ? <span className="loading loading-spinner loading-xs" />
+                        : <FaLink className="text-xs" />}
+                      Crossrefga yuborish
+                    </button>
+                    {crossrefStatus && (
+                      <span
+                        className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                          crossrefStatus === "success"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : crossrefStatus === "failed"
+                              ? "bg-red-100 text-red-700"
+                              : crossrefStatus === "queued"
+                                ? "bg-amber-100 text-amber-700"
+                                : "bg-slate-100 text-slate-500"
+                        }`}
+                      >
+                        {{
+                          not_sent: "Yuborilmagan",
+                          queued: "Navbatda",
+                          success: "Muvaffaqiyatli",
+                          failed: "Xato",
+                        }[crossrefStatus] || crossrefStatus}
+                      </span>
+                    )}
+                  </div>
+                  {crossrefLastResponse && (
+                    <p className="mt-1 text-[11px] text-slate-400">{crossrefLastResponse}</p>
+                  )}
+                </div>
+              )}
+
+              {legacyZenodoDoi && (
+                <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-500">
+                  Eski Zenodo DOI: {legacyZenodoDoi} — bu maqola Crossrefga yuborilmaydi.
+                </div>
+              )}
 
               {sertifikatUrl && holat === "NASHR_ETILGAN" && (
                 <div className="sm:col-span-2">
@@ -1008,6 +1150,7 @@ export default function MaqolalarView({ onAddNew }) {
                     <th className="px-4 py-3 text-left">Mualliflar</th>
                     <th className="px-4 py-3 text-left">Rukn</th>
                     <th className="px-4 py-3 text-left">Sahifalar</th>
+                    <th className="px-4 py-3 text-left">DOI</th>
                     <th className="px-4 py-3 text-left">Holat</th>
                     <th className="px-4 py-3 text-left">Nashr sanasi</th>
                     <th className="px-4 py-3 text-left">Yuborilgan</th>
@@ -1070,6 +1213,15 @@ export default function MaqolalarView({ onAddNew }) {
                             <FaFileAlt className="text-[10px] text-slate-400" />
                             <span className="text-xs text-slate-600">{a.sahifalar || "—"}</span>
                           </div>
+                        </td>
+                        <td className="px-4 py-3.5">
+                          {a.doi ? (
+                            <span className="text-xs font-semibold text-emerald-700">{a.doi}</span>
+                          ) : a.legacy_zenodo_doi ? (
+                            <span className="text-xs text-slate-400">Zenodo</span>
+                          ) : (
+                            <span className="text-xs text-slate-300">—</span>
+                          )}
                         </td>
                         <td className="px-4 py-3.5">
                           <span
