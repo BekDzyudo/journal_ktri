@@ -5,6 +5,7 @@ import {
 } from "react-icons/fa";
 import { useHero } from "../../context/HeroContext";
 import SEO from "../../components/SEO";
+import { STATIC_PAGES } from "../../config/journal.js";
 import { Link } from "react-router-dom";
 import useGetFetch from "../../hooks/useGetFetch";
 
@@ -66,8 +67,8 @@ function Announcements() {
   return (
     <>
       <SEO
-        title="E'lonlar - KTRI"
-        description="Kasbiy ta'limni rivojlantirish instituti ilmiy jurnali e'lonlari, yangiliklar va muhim xabarlar"
+        title={STATIC_PAGES.announcements.title}
+        description={STATIC_PAGES.announcements.description}
         keywords="e'lonlar, ilmiy jurnal, maqolalar, konferensiya, KTRI e'lonlar"
       />
 

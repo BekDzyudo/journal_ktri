@@ -4,18 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>O‘zbekistonda professional ta'lim - KTRI Ilmiy jurnali - Kasbiy ta'limni rivojlantirish instituti</title>
-    <meta name="description" content="Kasbiy ta'limni rivojlantirish instituti ilmiy jurnali - kasbiy ta'lim sohasidagi ilmiy maqolalar, tadqiqotlar va jurnal sonlari." />
-    <meta property="og:site_name" content="KTRI Ilmiy jurnali" />
+    <title>O'zbekistonda professional ta'lim — ilmiy jurnal | KTRI</title>
+    <meta name="description" content="«O'zbekistonda professional ta'lim» ilmiy jurnali, ISSN 2181-3841. Muassis: Kasbiy ta'limni rivojlantirish instituti. Kasbiy ta'lim va pedagogika." />
+    <meta property="og:site_name" content="O'zbekistonda professional ta'lim" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uz_UZ" />
   </head>
   <body>
     <div id="root"></div>
-    <!-- JS'siz o'quvchilar va qidiruv botlari uchun asosiy havolalar -->
+    <!-- JS'siz o'quvchilar va qidiruv botlari uchun asosiy havolalar.
+         DIQQAT: bu fayl Django SSR uchun shablon ham (article va magazine sahifalari):
+         title, description, og:type teglari va bo'sh root div formatini o'zgartirmang.
+         Bosh sahifa va statik sahifalarning to'liq server HTML'i build vaqtida
+         scripts/seo-prerender.js tomonidan dist/prerender/ ga yoziladi. -->
     <noscript>
-      <h1>O‘zbekistonda professional ta'lim — KTRI ilmiy jurnali</h1>
-      <p>Kasbiy ta'limni rivojlantirish instituti ilmiy jurnali: kasbiy ta'lim sohasidagi ilmiy maqolalar, tadqiqotlar va jurnal sonlari. ISSN 2181-3841.</p>
+      <p><strong>«O'zbekistonda professional ta'lim»</strong> ilmiy jurnali. ISSN 2181-3841. Muassis: Kasbiy ta'limni rivojlantirish instituti.</p>
       <ul>
         <li><a href="/magazines">Jurnal sonlari</a></li>
         <li><a href="/announcements">E'lonlar</a></li>

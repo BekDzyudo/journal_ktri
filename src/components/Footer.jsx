@@ -93,7 +93,7 @@ function Footer() {
           <div className="flex items-center gap-3 mb-2">
             <img
               src="/new_logo_white_2026.png"
-              alt="logo"
+              alt="Kasbiy ta'limni rivojlantirish instituti logotipi"
               className="w-16 sm:w-20"
             />
             <h4 className="font-bold text-base sm:text-lg text-white">

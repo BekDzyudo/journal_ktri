@@ -15,6 +15,7 @@ import {
 import { Link } from "react-router-dom";
 import { useHero } from "../../context/HeroContext";
 import SEO from "../../components/SEO";
+import { STATIC_PAGES } from "../../config/journal.js";
 
 function Contact() {
   const { setOnHero } = useHero();
@@ -217,8 +218,8 @@ function Contact() {
   return (
     <>
       <SEO 
-        title="Aloqa"
-        description="Kasb-hunar ta'limi markazi bilan bog'lanish: telefon, email, manzil va ijtimoiy tarmoqlar. Onlayn xabar yuborish formasi mavjud"
+        title={STATIC_PAGES.contact.title}
+        description={STATIC_PAGES.contact.description}
         keywords="aloqa, kontakt, telefon, email, manzil, murojaat, xabar yuborish"
       />
       

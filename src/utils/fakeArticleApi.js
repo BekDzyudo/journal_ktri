@@ -449,10 +449,10 @@ export const fakeArticleApi = {
       finalDecisionAt:          now,
       finalDecisionDescription:
         decision === "accept"
-          ? description || "Maqolangiz taqrizchi xulosasidan so'ng qabul qilindi. KTRI ilmiy jurnalida nashr etiladi."
+          ? description || "Maqolangiz taqrizchi xulosasidan so'ng qabul qilindi. «O'zbekistonda professional ta'lim» jurnalida nashr etiladi."
           : description || "Maqolangiz taqrizchi xulosasi asosida rad etildi.",
       publicationInfo: decision === "accept" ? {
-        journal:      "KTRI ilmiy jurnali",
+        journal:      "O'zbekistonda professional ta'lim",
         issue:        "2026-yil iyun soni",
         expectedDate: "2026-06-30",
       } : null,

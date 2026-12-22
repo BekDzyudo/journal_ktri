@@ -20,7 +20,7 @@ import {
 } from "react-icons/fa";
 import { useHero } from "../../context/HeroContext";
 import { AuthContext } from "../../context/AuthContext.jsx";
-import SEO, { SITE_URL } from "../../components/SEO";
+import SEO, { SITE_URL, SITE_NAME } from "../../components/SEO";
 import { articleCitationTags } from "../../components/ArticleCitationMeta";
 import useGetFetch from "../../hooks/useGetFetch";
 import { getAccessToken } from "../../utils/authStorage.js";
@@ -641,7 +641,7 @@ function ArticleDetail() {
     <>
       <SEO
         title={articleTitle}
-        description={articleAbstract || `${articleTitle} - ${author}. KTRI ilmiy jurnali maqolasi`}
+        description={articleAbstract || `${articleTitle} — ${author}. «${SITE_NAME}» jurnali maqolasi`}
         keywords={`${keywords.join(", ")}, ${author}, ilmiy maqola`}
         author={author}
         type="article"
@@ -656,6 +656,8 @@ function ArticleDetail() {
           pages: article.sahifalar,
           pdfUrl: pdfUrl ? resolveAbsoluteUrl(pdfUrl) : "",
           url: `${SITE_URL}/article/${article.id ?? finalId}`,
+          doi: article.doi || article.doi_url,
+          image: journalImage ? resolveAbsoluteUrl(journalImage) : "",
         })}
       </SEO>
 

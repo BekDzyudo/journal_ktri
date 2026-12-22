@@ -6,6 +6,7 @@ import {
 } from "react-icons/fa";
 import { useHero } from "../../context/HeroContext";
 import SEO from "../../components/SEO";
+import { STATIC_PAGES } from "../../config/journal.js";
 import useGetFetch from "../../hooks/useGetFetch";
 
 function Tahririyat() {
@@ -38,9 +39,9 @@ function Tahririyat() {
   return (
     <>
       <SEO
-        title="Jurnal tahririyati - KTRI"
-        description="Kasbiy ta'limni rivojlantirish instituti jurnal tahririyati a'zolari, bosh muharrir, muharrir o'rinbosari va tahririyat hay'ati"
-        keywords="tahririyat jamoasi, bosh muharrir, muharrir, ilmiy jurnal, KTRI tahririyat"
+        title={STATIC_PAGES.leadership.title}
+        description={STATIC_PAGES.leadership.description}
+        keywords="tahririyat jamoasi, bosh muharrir, muharrir, ilmiy jurnal, O'zbekistonda professional ta'lim tahririyati"
       />
 
       <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 relative min-h-screen w-full py-16 sm:py-24">

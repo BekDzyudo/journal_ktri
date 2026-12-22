@@ -69,7 +69,7 @@ function Header() {
         <div className="navbar-start">
           <Link to="/" className="flex gap-2 sm:gap-3 items-center">
             <span className="relative shrink-0 w-12 sm:w-16 xl:w-20">
-              <img src={logoSrc} alt="logo" className="w-full" />
+              <img src={logoSrc} alt="Kasbiy ta'limni rivojlantirish instituti logotipi" className="w-full" />
               {pathname === "/" && isNewYearSeason() && <SantaHat />}
             </span>
 

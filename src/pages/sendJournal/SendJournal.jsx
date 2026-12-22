@@ -295,9 +295,9 @@ function SendJournal() {
   return (
     <>
       <SEO noindex
-        title="Maqola yuborish - KTRI Ilmiy jurnali"
-        description="Kasbiy ta'limni rivojlantirish instituti ilmiy jurnalida maqola nashr qilish uchun ariza yuboring"
-        keywords="maqola yuborish, ilmiy maqola, nashr qilish, KTRI jurnal, ilmiy tadqiqot"
+        title="Maqola yuborish"
+        description="«O'zbekistonda professional ta'lim» ilmiy jurnalida maqola nashr qilish uchun ariza yuboring"
+        keywords="maqola yuborish, ilmiy maqola, nashr qilish, O'zbekistonda professional ta'lim, ilmiy tadqiqot"
       />
 
       <section className="relative min-h-screen w-full overflow-hidden bg-[#f4f7ff] py-14 sm:py-20">

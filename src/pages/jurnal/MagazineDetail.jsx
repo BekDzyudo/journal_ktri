@@ -177,9 +177,9 @@ function MagazineDetail() {
   return (
     <>
       <SEO
-        title={`${magazine.title} - KTRI`}
+        title={magazine.title}
         description={stripHtmlToPlainText(magazine.description)}
-        keywords={`ilmiy jurnal, ${magazine.year} yil, ${magazine.issue}-son, kasbiy ta'lim, KTRI jurnal`}
+        keywords={`ilmiy jurnal, ${magazine.year} yil, ${magazine.issue}-son, kasbiy ta'lim, O'zbekistonda professional ta'lim`}
       />
 
       <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 relative min-h-screen w-full py-16 sm:py-24">

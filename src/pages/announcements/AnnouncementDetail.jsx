@@ -38,7 +38,7 @@ function AnnouncementDetail() {
   //     content: `
   //       <p class="mb-4">Hurmatli olim va tadqiqotchilar!</p>
         
-  //       <p class="mb-4">Kasbiy ta'limni rivojlantirish instituti ilmiy jurnali 2024-yil uchun ilmiy maqolalar qabul qilishni boshladi. Jurnal kasbiy ta'lim, pedagogika va tarbiya sohalari bo'yicha tadqiqotlar olib borayotgan olimlar uchun o'z ishlarini e'lon qilish imkoniyatini taqdim etadi.</p>
+  //       <p class="mb-4">«O'zbekistonda professional ta'lim» jurnali 2024-yil uchun ilmiy maqolalar qabul qilishni boshladi. Jurnal kasbiy ta'lim, pedagogika va tarbiya sohalari bo'yicha tadqiqotlar olib borayotgan olimlar uchun o'z ishlarini e'lon qilish imkoniyatini taqdim etadi.</p>
 
   //       <h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Maqola yuborish talablari:</h3>
   //       <ul class="list-disc list-inside mb-4 space-y-2">
@@ -134,7 +134,7 @@ function AnnouncementDetail() {
   //     content: `
   //       <p class="mb-4">Hurmatli o'quvchilar!</p>
         
-  //       <p class="mb-4">Kasbiy ta'limni rivojlantirish instituti ilmiy jurnalining 2024-yil 1-soni nashr etildi. Ushbu sonda kasbiy ta'lim va pedagogika sohasidagi eng so'nggi tadqiqotlar natijalari e'lon qilingan.</p>
+  //       <p class="mb-4">«O'zbekistonda professional ta'lim» jurnalining 2024-yil 1-soni nashr etildi. Ushbu sonda kasbiy ta'lim va pedagogika sohasidagi eng so'nggi tadqiqotlar natijalari e'lon qilingan.</p>
 
   //       <h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Jurnal tarkibi:</h3>
   //       <ul class="list-disc list-inside mb-4 space-y-2">
@@ -230,7 +230,7 @@ function AnnouncementDetail() {
   return (
     <>
       <SEO
-        title={`${announcement?.sarlavha} - KTRI`}
+        title={announcement?.sarlavha}
         description={announcement?.sarlavha}
         keywords={`e'lon, KTRI, ilmiy jurnal`}
       />

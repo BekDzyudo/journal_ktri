@@ -6,6 +6,7 @@ import {
 } from "react-icons/fa";
 import { useHero } from "../../context/HeroContext";
 import SEO from "../../components/SEO";
+import { STATIC_PAGES } from "../../config/journal.js";
 import { Link } from "react-router-dom";
 import useGetFetch from "../../hooks/useGetFetch";
 
@@ -140,9 +141,9 @@ function Magazine() {
   return (
     <>
       <SEO
-        title="Ilmiy jurnallar - KTRI"
-        description="Kasbiy ta'limni rivojlantirish instituti ilmiy jurnallari, nashr etilgan sonlar, maqolalar va tadqiqot ishlari"
-        keywords="ilmiy jurnal, jurnallar, nashr, maqolalar, tadqiqot, ilmiy ishlar, KTRI jurnallar, kasbiy ta'lim jurnali"
+        title={STATIC_PAGES.magazines.title}
+        description={STATIC_PAGES.magazines.description}
+        keywords="ilmiy jurnal, jurnallar, nashr, maqolalar, tadqiqot, ilmiy ishlar, O'zbekistonda professional ta'lim, kasbiy ta'lim jurnali"
       />
 
       <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 relative min-h-screen w-full py-16 sm:py-24">

@@ -37,10 +37,10 @@ function MainLayout() {
   return (
     <CalendarProvider>
       <HeroContext.Provider value={{ onHero, setOnHero }}>
-        {/* Default SEO - agar sahifa o'zi ko'rsatmasa */}
-        <SEO
-          noindex={isProfilePath || location.pathname === "/payment-result"}
-        />
+        {/* Ochiq sahifalarning har biri o'z <SEO>sini chiqaradi. React 19 da ikki Helmet
+            teglari birlashtirilmaydi (ikkita title/canonical bo'lib qoladi), shuning uchun
+            umumiy SEO faqat o'z SEO'si yo'q shaxsiy sahifalarda (noindex). */}
+        {(isProfilePath || location.pathname === "/payment-result") && <SEO noindex />}
         
         <div className="flex flex-col min-h-screen">
           {!isProfilePath && (

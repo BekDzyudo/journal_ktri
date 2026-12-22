@@ -14,6 +14,9 @@ Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /new-password
 
+# Build-time prerender fayllari (nginx ularni ichkaridan beradi, to'g'ridan-to'g'ri URL emas)
+Disallow: /prerender/
+
 # API ochiq bo'lishi SHART: sayt React (SPA), Google sahifani render qilganda
 # maqola/jurnal ma'lumotlarini /api/ dan oladi. /api/ yopilsa Google bo'sh yoki
 # "Maqola topilmadi" sahifasini ko'radi va hech narsani indekslamaydi.
@@ -21,6 +24,7 @@ Allow: /api/
 Disallow: /api/auth/
 Allow: /media/
 
-# Sitemaplar
+# Sitemaplar: sitemap.xml — statik sahifalar (build vaqtida yaratiladi),
+# sitemap-articles.xml — maqolalar va jurnal sonlari (backend avtomatik yaratadi)
 Sitemap: https://journal.ktri.uz/sitemap.xml
 Sitemap: https://journal.ktri.uz/sitemap-articles.xml

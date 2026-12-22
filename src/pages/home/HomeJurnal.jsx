@@ -13,7 +13,8 @@ import {
   FaShareAlt,
 } from "react-icons/fa";
 import HomeJurnalHero from "./HomeJurnalHero";
-import SEO from "../../components/SEO";
+import SEO, { SITE_URL } from "../../components/SEO";
+import { JOURNAL, periodicalSchema, websiteSchema } from "../../config/journal.js";
 import { Link } from "react-router-dom";
 import useRuknlar from "../../hooks/useRuknlar";
 
@@ -617,10 +618,13 @@ function HomeJurnal() {
   return (
     <>
       <SEO
-        title="KTRI Ilmiy jurnali - Kasbiy ta'limni rivojlantirish instituti"
-        description="Kasbiy ta'lim sohasidagi ilmiy tadqiqotlar, innovatsion yondashuvlar, pedagogik tajribalar va nazariy izlanishlarni o'zida jamlagan ochiq platformamiz. Olimlar, tadqiqotchilar va amaliyotchilar uchun bilim almashish makoni."
-        keywords="ilmiy jurnal, kasbiy ta'lim, ilmiy maqolalar, pedagogika, OAK, ilmiy tadqiqot, KTRI, ilmiy nashr, texnika fanlari, iqtisodiyot, psixologiya, ta'lim innovatsiyalari"
-      />
+        title={JOURNAL.homeTitle}
+        description={JOURNAL.homeDescription}
+        keywords={JOURNAL.keywords.join(", ")}
+      >
+        <script type="application/ld+json">{JSON.stringify(periodicalSchema(SITE_URL))}</script>
+        <script type="application/ld+json">{JSON.stringify(websiteSchema(SITE_URL))}</script>
+      </SEO>
 
       <HomeJurnalHero />
       <section className="relative flex flex-col items-center -mt-10 z-20 mb-25 sm:mb-40 px-3 sm:px-5">
@@ -693,7 +697,7 @@ function HomeJurnal() {
                       <FaFacebook className="text-lg" />
                     </a>
                     <a
-                      href={`https://twitter.com/intent/tweet?url=${typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : ''}&text=KTRI Ilmiy jurnali`}
+                      href={`https://twitter.com/intent/tweet?url=${typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : ''}&text=${encodeURIComponent(JOURNAL.title)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-sky-500 hover:bg-sky-600 rounded-lg flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-md"
@@ -711,7 +715,7 @@ function HomeJurnal() {
                       <FaLinkedin className="text-lg" />
                     </a>
                     <a
-                      href={`https://t.me/share/url?url=${typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : ''}&text=KTRI Ilmiy jurnali`}
+                      href={`https://t.me/share/url?url=${typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : ''}&text=${encodeURIComponent(JOURNAL.title)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-blue-500 hover:bg-blue-600 rounded-lg flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-md"
@@ -720,7 +724,7 @@ function HomeJurnal() {
                       <FaTelegram className="text-lg" />
                     </a>
                     <a
-                      href={`https://wa.me/?text=${typeof window !== 'undefined' ? encodeURIComponent('KTRI Ilmiy jurnali - ' + window.location.href) : ''}`}
+                      href={`https://wa.me/?text=${typeof window !== 'undefined' ? encodeURIComponent(`${JOURNAL.title} — ${window.location.href}`) : ''}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-green-500 hover:bg-green-600 rounded-lg flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-md"

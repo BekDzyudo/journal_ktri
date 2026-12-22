@@ -24,6 +24,7 @@ import {
 import useGetFetch from "../../hooks/useGetFetch";
 import { Snowfall } from "../../components/NewYearDecor";
 import { isNewYearSeason } from "../../utils/newYearSeason";
+import { JOURNAL } from "../../config/journal.js";
 
 // Yo'riqnoma modalida ko'rsatiladigan videolar
 const GUIDE_VIDEOS = [
@@ -175,7 +176,8 @@ function HomeJurnalHero() {
           <div className="flex flex-col w-full justify-center pt-6 sm:pt-8 lg:pt-12">
             <div className="w-full flex flex-col items-center z-20">
               <div className="w-full sm:w-4/5 max-w-6xl px-2">
-                <h2
+                {/* Sahifaning yagona <h1>i — jurnalning rasmiy nomi (src/config/journal.js) */}
+                <h1
                   className="text-xl sm:text-2xl md:text-4xl lg:text-5xl mb-2 sm:mb-3 lg:mb-5 font-bold text-white leading-tight font-serif text-center"
                   style={{
                     textShadow: "0 2px 8px rgba(0,0,0,0.7), 0 1px 0 #000",
@@ -184,9 +186,9 @@ function HomeJurnalHero() {
                     transition: "opacity 0.5s, transform 0.5s",
                   }}
                 >
-                  Kasbiy ta'limni rivojlantirish instituti<br className="hidden sm:block" />{' '}
+                  «{JOURNAL.title}»<br className="hidden sm:block" />{' '}
                   <span className="text-info">ilmiy jurnali</span>
-                </h2>
+                </h1>
 
               </div>
               

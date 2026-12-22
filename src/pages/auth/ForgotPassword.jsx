@@ -88,8 +88,8 @@ function ForgotPassword() {
   return (
     <>
       <SEO noindex
-        title="Parolni tiklash | KTRI Jurnali"
-        description="Kasbiy ta'limni rivojlantirish instituti jurnali - parolni tiklash"
+        title="Parolni tiklash"
+        description="«O'zbekistonda professional ta'lim» ilmiy jurnali — parolni tiklash"
         keywords="parolni tiklash, forgot password, KTRI, jurnal"
       />
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -98,7 +98,7 @@ function ForgotPassword() {
             <Link to="/">
               <img
                 src="/new_logo_blue_2026.png"
-                alt="KTRI Logo"
+                alt="Kasbiy ta'limni rivojlantirish instituti logotipi"
                 className="mx-auto h-20 w-auto mb-4"
               />
             </Link>
